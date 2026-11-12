@@ -1,7 +1,7 @@
 import { Board } from "./components/Board"
 import { Button } from "./components/Button"
 import { Turn } from "./components/Turn"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import type { BoardState, Player } from "./types"
 import { checkWinner } from "./utils"
 
@@ -31,6 +31,17 @@ function App() {
     setBoard(newBoard);
     setCurrentPlayer(currentPlayer === "X" ? "O" : "X");
   };
+
+  useEffect(() => {
+    document.title = `Хід гравця ${currentPlayer}`
+  }, [currentPlayer])
+
+  useEffect(()=>{
+    document.title = winner ? `Виграв ${winner}` : isDraw ? "Нічья" : "Гра розпочалась"
+  }, [winner, isDraw])
+
+
+
 
 
   return (
