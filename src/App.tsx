@@ -48,8 +48,6 @@ function App() {
   }, [winner, isDraw])
 
 
-
-
   // Скидання гри
   const resetGame = (): void => {
     setBoard(Array(9).fill(null));
