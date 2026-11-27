@@ -1,12 +1,10 @@
-import type { CellValue, Player } from "../types";
+import { useGame } from "../context/GameContext";
 
-interface TurnProps {
-  winner: CellValue;
-  isDraw: boolean;
-  currentPlayer: Player;
-}
 
-export function Turn({ winner, isDraw, currentPlayer }: TurnProps) {
+export function Turn() {
+
+  const {winner, isDraw, currentPlayer} = useGame()
+
   // 1. Якщо є переможець
   if (winner) {
     return (

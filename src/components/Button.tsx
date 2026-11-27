@@ -1,9 +1,11 @@
-interface ButtonProps {
-  onResetGame: () => void;
-}
+import { useGame } from "../context/GameContext"
 
-export function Button({ onResetGame}: ButtonProps) {
+
+export function Button() {
+
+  const { resetGame } = useGame()
+
   return (
-    <button className="reset" onClick={onResetGame}>Скинути гру</button>
+    <button className="reset" onClick={resetGame}>Скинути гру</button>
   )
 }
